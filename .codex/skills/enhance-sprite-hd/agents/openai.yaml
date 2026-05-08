@@ -1,0 +1,7 @@
+interface:
+  display_name: "Enhance Sprite HD"
+  short_description: "Faithful full-sheet HD sprite enhancement"
+  default_prompt: "Use $enhance-sprite-hd to create a faithful HD preview from a full sprite sheet or specific image while preserving every frame, grid layout, pose, colors, and identity."
+
+policy:
+  allow_implicit_invocation: true
