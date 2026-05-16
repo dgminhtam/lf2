@@ -8,14 +8,14 @@ LF2 `.dat` files are currently encrypted/obfuscated, which makes it hard to insp
 - Preserve original files under `origin/` as immutable source data.
 - Add a build path that encrypts edited readable data back into game-ready `.dat` files under a separate output directory.
 - Preserve relative paths so `origin/data/woody.dat` maps predictably to readable and build outputs.
-- Add validation/reporting so malformed, missing, or suspicious decrypt outputs are visible before implementation work depends on them.
-- Document the LF2 key, header handling, encoding assumptions, and verification steps.
+- Add manual check reporting so malformed, missing, or suspicious decrypt outputs are visible before implementation work depends on them.
+- Document the LF2 key, header handling, encoding assumptions, and manual check steps.
 
 ## Capabilities
 
 ### New Capabilities
 
-- `lf2-dat-workflow`: Decrypt, inspect, edit, validate, and re-encrypt LF2 `.dat` files without overwriting the original game assets.
+- `lf2-dat-workflow`: Decrypt, inspect, edit, manually check, and re-encrypt LF2 `.dat` files without overwriting the original game assets.
 
 ### Modified Capabilities
 

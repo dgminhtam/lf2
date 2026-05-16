@@ -42,7 +42,7 @@ LF2 `.dat` files use the key `SiuHungIsAGoodBearBecauseHeIsVeryGood`. Decryption
 
    Readable text output should omit the encrypted prefix for editing, but the workflow must retain enough metadata to rebuild valid encrypted `.dat` files. Metadata can be stored in a manifest/report file keyed by relative path, including prefix length and source hash.
 
-   Alternative considered: hard-code prefix length only. This is acceptable for known LF2 v2.x files but weaker for validation and future variants.
+   Alternative considered: hard-code prefix length only. This is acceptable for known LF2 v2.x files but weaker for manual inspection and future variants.
 
 4. Keep encoding explicit.
 
@@ -52,23 +52,23 @@ LF2 `.dat` files use the key `SiuHungIsAGoodBearBecauseHeIsVeryGood`. Decryption
 
 5. Prefer a small CLI module over one-off scripts.
 
-   Refactor `decrypt.py` into reusable tooling with commands for `decrypt-all`, `encrypt-all`, and `verify`. The tooling should avoid external dependencies unless a clear need appears.
+   Refactor `decrypt.py` into reusable tooling with commands for `decrypt-all` and `encrypt-all`; any compare or report command remains a user-directed utility rather than a default agent step. The tooling should avoid external dependencies unless a clear need appears.
 
    Alternative considered: keep extending `decrypt.py`. Rejected because single-file hard-coded scripts will become brittle once multiple directories and round trips are required.
 
 ## Risks / Trade-offs
 
-- Header handling is wrong for a file variant -> Validate marker/prefix detection per file and record prefix length in a report.
+- Header handling is wrong for a file variant -> Inspect marker/prefix detection per file and record prefix length in a report.
 - Text encoding loses characters during round trip -> Build step must detect replacement/unencodable characters and report the affected file.
 - Generated outputs accidentally get treated as source -> Document directory roles and keep generated folders separate from `origin/`.
-- Re-encrypted output does not match original for unchanged files -> Add a round-trip verification mode that decrypts and re-encrypts unchanged content, then compares hashes.
-- Manual edits produce syntactically invalid LF2 data -> Add lightweight validation for expected markers and manifest-referenced files before build output is trusted.
+- Re-encrypted output does not match original for unchanged files -> Keep byte comparison as an optional user-directed utility for unchanged content.
+- Manual edits produce syntactically invalid LF2 data -> Add lightweight manual checks for expected markers and manifest-referenced files before build output is trusted.
 
 ## Migration Plan
 
 1. Create or refactor tooling around a reusable LF2 dat codec module.
 2. Generate `decrypted/` from `origin/` without modifying any original files.
-3. Verify counts and sample outputs for character, weapon, projectile, stage, and background files.
+3. Manually inspect counts and sample outputs for character, weapon, projectile, stage, and background files.
 4. Add build output generation under `build/`.
-5. Add round-trip verification for unchanged decrypted files.
+5. Keep optional byte comparison available for unchanged decrypted files when the user requests it.
 6. Update `AGENTS.md` with the finalized workflow.

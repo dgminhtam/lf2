@@ -1,7 +1,7 @@
 ## ADDED Requirements
 
 ### Requirement: Immutable Original Data
-The workflow SHALL treat `origin/` as read-only source data and MUST NOT overwrite original LF2 `.dat`, asset, recording, or executable files during decrypt, edit, verify, or build operations.
+The workflow SHALL treat `origin/` as read-only source data and MUST NOT overwrite original LF2 `.dat`, asset, recording, or executable files during decrypt, edit, manual check, or build operations.
 
 #### Scenario: Decrypt all keeps origin unchanged
 - **WHEN** the user runs the bulk decrypt workflow
@@ -79,8 +79,8 @@ The workflow SHALL encrypt readable LF2 data back into game-ready `.dat` files u
 - **WHEN** readable content has not been edited and metadata is intact
 - **THEN** re-encrypting the file can reproduce the original encrypted bytes for supported LF2 v2.x files
 
-### Requirement: Verification Report
-The workflow SHALL report decrypt, build, and verification results with enough detail to identify processed files, failures, suspicious content, and output locations.
+### Requirement: Manual Check Report
+The workflow SHALL report decrypt, build, and manual check results with enough detail to identify processed files, failures, suspicious content, and output locations.
 
 #### Scenario: Successful decrypt report
 - **WHEN** bulk decrypt completes
@@ -91,12 +91,12 @@ The workflow SHALL report decrypt, build, and verification results with enough d
 - **THEN** the report identifies the file as suspicious for manual inspection
 
 ### Requirement: Manifest Awareness
-The workflow SHALL use `origin/data/data.txt` as a reference for expected game object and background paths when validating decrypted data availability.
+The workflow SHALL use `origin/data/data.txt` as a reference for expected game object and background paths when manually checking decrypted data availability.
 
 #### Scenario: Manifest reference exists
-- **WHEN** validation reads a file path from `origin/data/data.txt`
+- **WHEN** manual checks read a file path from `origin/data/data.txt`
 - **THEN** the workflow checks that the referenced source file exists under `origin/`
 
 #### Scenario: Missing manifest reference reported
 - **WHEN** a manifest-referenced `.dat` file is missing
-- **THEN** validation reports the missing path
+- **THEN** manual checks report the missing path
